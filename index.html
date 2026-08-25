@@ -422,9 +422,33 @@ h2{font-size:clamp(28px,4.2vw,50px);font-weight:700;letter-spacing:-.032em;line-
 .plan li .est{width:11px;height:11px;margin-left:2px;flex:none;align-self:center}
 .plan .pie-plan{margin-top:16px;padding-top:12px;border-top:1px solid var(--grabado);
   font-family:"DM Mono",monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--silver)}
-@media(max-width:1180px){.planes{grid-template-columns:repeat(3,1fr);gap:15px}}
-@media(max-width:860px){.planes{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){.planes{grid-template-columns:repeat(2,1fr);gap:12px}}
 @media(max-width:640px){.planes{grid-template-columns:1fr}.plan .para{min-height:0}}
+
+/* ---- planes: modo compacto para tablet y pantallas bajas ---- */
+@media(min-width:901px) and (max-width:1250px), (min-width:901px) and (max-height:900px){
+  .slide-planes h2{font-size:clamp(24px,3.2vw,32px);margin-bottom:10px}
+  .slide-planes .lede{font-size:14.5px;max-width:70ch}
+  .planes{gap:10px;margin-top:16px}
+  .plan{padding:17px 12px 14px;border-radius:16px}
+  .plan .nom{font-size:15.5px}
+  .plan .para{font-size:10.8px;line-height:1.32;margin:4px 0 10px;min-height:42px}
+  .plan .precio{padding-bottom:10px;margin-bottom:10px}
+  .plan .precio .n{font-size:25px}
+  .plan .precio .u{font-size:8px;letter-spacing:.1em}
+  .plan li{font-size:10.6px;padding:3.4px 0;gap:7px;line-height:1.28}
+  .plan li .mk{width:6px;height:6px;margin-top:4px}
+  .plan li .est{width:9px;height:9px}
+  .plan .cinta{font-size:7.6px;padding:4px 9px;top:-9px}
+  .plan .pie-plan{margin-top:11px;padding-top:9px;font-size:8px}
+  .asterisco{margin-top:14px;padding:11px 13px;font-size:11.4px;line-height:1.45}
+}
+/* pantallas muy bajas: la nota se acorta y la descripción se va */
+@media(min-width:901px) and (max-height:780px){
+  .slide-planes .lede{display:none}
+  .plan .para{display:none}
+  .plan .pie-plan{display:none}
+}
 
 /* ====== nota al pie con asterisco ====== */
 .asterisco{margin-top:18px;padding:14px 16px;border-radius:12px;background:var(--surface);
@@ -1135,7 +1159,7 @@ h2{font-size:clamp(28px,4.2vw,50px);font-weight:700;letter-spacing:-.032em;line-
 </section>
 
 <!-- 13 · INVERSIÓN -->
-<section class="slide">
+<section class="slide slide-planes">
   <span class="num">12 · inversión</span>
   <div class="cont">
     <h2 class="rev" style="max-width:28ch">Elegí por dónde empezar. Se escala cuando quieras</h2>
