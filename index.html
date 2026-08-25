@@ -67,7 +67,19 @@ h2{font-size:clamp(28px,4.2vw,50px);font-weight:700;letter-spacing:-.032em;line-
 .led{display:inline-block;width:.28em;height:.28em;border-radius:50%;margin-left:.08em;
   background:radial-gradient(circle at 32% 28%,var(--bolt-hi) 0%,var(--bolt) 48%,var(--bolt-lo) 100%);
   box-shadow:0 0 10px var(--bolt-glow),inset 0 -1px 1px rgba(0,0,0,.18),inset 0 1px 1px rgba(255,255,255,.65)}
-.barra{position:fixed;top:16px;right:16px;z-index:80}
+.barra{position:fixed;top:16px;right:16px;z-index:80;display:flex;align-items:center;gap:10px}
+.btn-fs{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;
+  background-image:var(--grano),linear-gradient(145deg,var(--surface-hi),var(--surface));
+  background-blend-mode:var(--grano-mez),normal;background-size:150px 150px,auto;
+  box-shadow:4px 4px 10px var(--sh-d),-4px -4px 10px var(--sh-l);
+  transition:box-shadow .15s,transform .15s}
+.btn-fs:active{box-shadow:inset 3px 3px 7px var(--sh-d),inset -3px -3px 7px var(--sh-l);transform:translateY(1px)}
+.btn-fs svg{width:16px;height:16px;fill:none;stroke:var(--graphite);stroke-width:2;
+  stroke-linecap:round;stroke-linejoin:round}
+.btn-fs .salir{display:none}
+:root.pantalla-completa .btn-fs .entrar{display:none}
+:root.pantalla-completa .btn-fs .salir{display:block}
+@media(max-width:760px){.btn-fs{width:30px;height:30px;border-radius:9px}.btn-fs svg{width:14px;height:14px}}
 .switch{width:58px;height:30px;border-radius:15px;position:relative;background-image:var(--grano-suave),linear-gradient(var(--surface),var(--surface));background-blend-mode:var(--grano-mez),normal;background-size:150px 150px,auto;
   box-shadow:inset 4px 4px 8px var(--sh-d),inset -4px -4px 8px var(--sh-l)}
 .switch .perilla{position:absolute;top:4px;left:4px;width:22px;height:22px;border-radius:50%;
@@ -605,7 +617,10 @@ h2{font-size:clamp(28px,4.2vw,50px);font-weight:700;letter-spacing:-.032em;line-
 <body>
 <div class="prog" id="prog"></div>
 <div class="contador" id="contador">01 / 18</div>
-<div class="barra"><button class="switch" id="tema" aria-label="Cambiar tema" role="switch" aria-checked="false"><span class="perilla">◐</span></button></div>
+<div class="barra"><button class="btn-fs" id="btn-fs" aria-label="Pantalla completa" title="Pantalla completa">
+  <svg viewBox="0 0 24 24" class="entrar" aria-hidden="true"><path d="M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9M15 4h3.5A1.5 1.5 0 0 1 20 5.5V9M20 15v3.5a1.5 1.5 0 0 1-1.5 1.5H15M9 20H5.5A1.5 1.5 0 0 1 4 18.5V15"/></svg>
+  <svg viewBox="0 0 24 24" class="salir" aria-hidden="true"><path d="M9 4v3.5A1.5 1.5 0 0 1 7.5 9H4M20 9h-3.5A1.5 1.5 0 0 1 15 7.5V4M15 20v-3.5a1.5 1.5 0 0 1 1.5-1.5H20M4 15h3.5A1.5 1.5 0 0 1 9 16.5V20"/></svg>
+</button><button class="switch" id="tema" aria-label="Cambiar tema" role="switch" aria-checked="false"><span class="perilla">◐</span></button></div>
 
 <main id="main">
 
@@ -1254,6 +1269,33 @@ document.getElementById("tema").addEventListener("click",function(){
   var n=root.dataset.theme==="dark"?"light":"dark";
   root.dataset.theme=n; this.setAttribute("aria-checked",n==="dark");
 });
+
+/* ---- pantalla completa ---- */
+(function(){
+  var b=document.getElementById("btn-fs"); if(!b) return;
+  var el=document.documentElement;
+  function activa(){ return document.fullscreenElement||document.webkitFullscreenElement }
+  function pedir(){
+    var f=el.requestFullscreen||el.webkitRequestFullscreen||el.webkitRequestFullScreen||el.msRequestFullscreen;
+    if(f) f.call(el);
+  }
+  function salir(){
+    var f=document.exitFullscreen||document.webkitExitFullscreen||document.msExitFullscreen;
+    if(f) f.call(document);
+  }
+  b.addEventListener("click",function(){ activa()?salir():pedir() });
+  function estado(){ root.classList.toggle("pantalla-completa", !!activa()) }
+  document.addEventListener("fullscreenchange",estado);
+  document.addEventListener("webkitfullscreenchange",estado);
+  /* atajo: F */
+  document.addEventListener("keydown",function(e){
+    if((e.key==="f"||e.key==="F") && !/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)){
+      e.preventDefault(); activa()?salir():pedir();
+    }
+  });
+  /* iOS no soporta Fullscreen API: el botón no sirve, se oculta */
+  if(!(el.requestFullscreen||el.webkitRequestFullscreen||el.webkitRequestFullScreen)) b.style.display="none";
+})();
 var main=document.getElementById("main"),prog=document.getElementById("prog");
 main.addEventListener("scroll",function(){
   prog.style.width=(main.scrollTop/(main.scrollHeight-main.clientHeight||1)*100)+"%";
